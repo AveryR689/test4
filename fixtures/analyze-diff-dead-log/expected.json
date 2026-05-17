@@ -1,0 +1,5 @@
+{
+  "minFindings": 1,
+  "rules": ["R1"],
+  "description": "Unreachable console.warn after return"
+}

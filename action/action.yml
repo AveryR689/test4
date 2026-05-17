@@ -1,0 +1,56 @@
+name: flow-sentinel
+description: Run flow-sentinel on PR diffs and upload SARIF results
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  base:
+    description: Git ref to diff against (default HEAD of base branch)
+    required: false
+    default: HEAD
+  token:
+    description: GitHub token for SARIF upload
+    required: false
+    default: ${{ github.token }}
+  upload-sarif:
+    description: Upload SARIF to GitHub Security tab
+    required: false
+    default: "true"
+
+outputs:
+  sarif-file:
+    description: Path to generated SARIF file
+    value: flow-sentinel.sarif
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+
+    - name: Install flow-sentinel
+      shell: bash
+      run: |
+        npm install -g flow-sentinel@0.5.0 2>/dev/null || npm install -g "${{ github.action_path }}/.."
+
+    - name: Run flow-sentinel
+      shell: bash
+      run: |
+        set +e
+        flow-sentinel diff "${{ inputs.base }}" --format sarif > flow-sentinel.sarif
+        EXIT=$?
+        if [ ! -s flow-sentinel.sarif ]; then
+          echo '{"version":"2.1.0","$schema":"https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json","runs":[]}' > flow-sentinel.sarif
+        fi
+        exit $EXIT
+
+    - name: Upload SARIF
+      if: inputs.upload-sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: flow-sentinel.sarif
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}

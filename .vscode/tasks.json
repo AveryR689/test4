@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "flow-sentinel: diff HEAD",
+      "type": "shell",
+      "command": "npx flow-sentinel diff HEAD",
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      },
+      "problemMatcher": {
+        "owner": "flow-sentinel",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.+):(\\d+):(\\d+)\\s+\\[([A-Z]\\d+)\\]\\s+([a-f0-9]{16})\\s+(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "code": 4,
+          "message": 6
+        }
+      }
+    },
+    {
+      "label": "flow-sentinel: diff staged",
+      "type": "shell",
+      "command": "npx flow-sentinel diff --staged",
+      "problemMatcher": {
+        "owner": "flow-sentinel",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.+):(\\d+):(\\d+)\\s+\\[([A-Z]\\d+)\\]\\s+([a-f0-9]{16})\\s+(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "code": 4,
+          "message": 6
+        }
+      }
+    }
+  ]
+}

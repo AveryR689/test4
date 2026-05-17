@@ -1,0 +1,6 @@
+{
+  "minFindings": 0,
+  "rules": [],
+  "integrationOnly": true,
+  "description": "L1 requires git integration tests; static file analysis alone does not trigger L1"
+}

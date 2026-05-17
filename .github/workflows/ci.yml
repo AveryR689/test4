@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  flow-sentinel-action:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - run: npm ci && npm run build
+
+      - name: Run flow-sentinel (local)
+        run: |
+          node dist/cli.js diff HEAD~1 --format sarif > flow-sentinel.sarif || true
+          test -s flow-sentinel.sarif
+
+      - name: Upload SARIF (dry-run)
+        uses: github/codeql-action/upload-sarif@v3
+        if: github.event_name == 'pull_request'
+        with:
+          sarif_file: flow-sentinel.sarif
+        continue-on-error: true

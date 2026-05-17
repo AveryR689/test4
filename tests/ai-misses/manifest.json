@@ -1,0 +1,110 @@
+[
+  {
+    "id": "01",
+    "file": "samples/01-async-blocking-requests.py",
+    "language": "python",
+    "title": "Blocking requests in async def",
+    "bugClass": "async-blocking-io",
+    "ruleId": "PY1",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "02",
+    "file": "samples/02-hardcoded-credentials.js",
+    "language": "javascript",
+    "title": "Hardcoded Stripe live secret",
+    "bugClass": "secret-in-source",
+    "ruleId": "R4",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "03",
+    "file": "samples/03-buffer-overflow-strcpy.cpp",
+    "language": "cpp",
+    "title": "strcpy into fixed stack buffer",
+    "bugClass": "unsafe-memory-copy",
+    "ruleId": "CPP1",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "04",
+    "file": "samples/04-missing-auth-gate.py",
+    "language": "python",
+    "title": "Client-writable is_admin",
+    "bugClass": "trust-boundary",
+    "ruleId": "PY2",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "05",
+    "file": "samples/05-eval-json-config.ts",
+    "language": "typescript",
+    "title": "eval() to parse JSON config",
+    "bugClass": "dynamic-eval",
+    "ruleId": "R3",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "06",
+    "file": "samples/06-async-readfilesync.ts",
+    "language": "typescript",
+    "title": "readFileSync inside async function",
+    "bugClass": "async-blocking-io",
+    "ruleId": "R5",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "07",
+    "file": "samples/07-empty-catch.ts",
+    "language": "typescript",
+    "title": "Empty catch swallows errors",
+    "bugClass": "swallowed-error",
+    "ruleId": "R6",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "08",
+    "file": "samples/08-sql-concat.ts",
+    "language": "typescript",
+    "title": "SQL built with string concat",
+    "bugClass": "sql-injection",
+    "ruleId": "R7",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "09",
+    "file": "samples/09-floating-promise.ts",
+    "language": "typescript",
+    "title": "fetch without await in async",
+    "bugClass": "floating-promise",
+    "ruleId": "R8",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "10",
+    "file": "samples/10-unsafe-innerhtml.ts",
+    "language": "typescript",
+    "title": "innerHTML with user content",
+    "bugClass": "xss-dom-sink",
+    "ruleId": "R9",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "11",
+    "file": "samples/11-race-double-check.ts",
+    "language": "typescript",
+    "title": "TOCTOU balance check",
+    "bugClass": "race-condition",
+    "ruleId": "R11",
+    "analyzableByFlowSentinel": true
+  },
+  {
+    "id": "12",
+    "file": "samples/12-prototype-pollution.ts",
+    "language": "typescript",
+    "title": "Unsafe deep merge / __proto__",
+    "bugClass": "prototype-pollution",
+    "ruleId": "R10",
+    "analyzableByFlowSentinel": true
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "minFindings": 1,
+  "rules": ["R1"],
+  "description": "Unreachable return 2 after return 0"
+}

@@ -1,0 +1,5 @@
+{
+  "minFindings": 1,
+  "rules": ["R2"],
+  "description": "if (true) makes else branch dead"
+}

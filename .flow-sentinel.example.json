@@ -1,0 +1,21 @@
+{
+  "ignore": ["**/dist/**", "**/node_modules/**"],
+  "rules": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true,
+    "L1": true
+  },
+  "intent": {
+    "enabled": true,
+    "useCommitMessages": true,
+    "logSuppressions": false
+  },
+  "loop": {
+    "minCommits": 3,
+    "windowDays": 7,
+    "overlapThreshold": 0.5,
+    "skipIfTestsChanged": true
+  }
+}
